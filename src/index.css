@@ -1,0 +1,322 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--surface-canvas);
+  --color-foreground: var(--ink-primary);
+  --color-card: var(--surface-linen);
+  --color-card-foreground: var(--ink-primary);
+  --color-popover: var(--surface-parchment-50);
+  --color-popover-foreground: var(--ink-primary);
+  --color-primary: var(--accent-pine);
+  --color-primary-foreground: #faf6ee;
+  --color-secondary: var(--surface-sand);
+  --color-secondary-foreground: var(--ink-primary);
+  --color-muted: var(--surface-sand);
+  --color-muted-foreground: var(--ink-muted);
+  --color-accent: var(--accent-amber);
+  --color-accent-foreground: #1f1a16;
+  --color-destructive: var(--accent-ember);
+  --color-destructive-foreground: #faf6ee;
+  --color-border: var(--border-lodge);
+  --color-input: var(--border-lodge-strong);
+  --color-ring: var(--accent-amber);
+
+  --font-display: "Rubik", "Heebo", system-ui, sans-serif;
+  --font-sans: "Heebo", "Rubik", system-ui, sans-serif;
+  --font-script: "Caveat", "Amatic SC", cursive;
+  --font-script-he: "Amatic SC", "Rubik", cursive;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --radius-sm: calc(var(--canvas-radius) * 0.55);
+  --radius-md: calc(var(--canvas-radius) * 0.78);
+  --radius-lg: var(--canvas-radius);
+  --radius-xl: calc(var(--canvas-radius) * 1.25);
+
+  --animate-marquee: marquee var(--duration) infinite linear;
+  --animate-marquee-vertical: marquee-vertical var(--duration) linear infinite;
+  --animate-shimmer-slide: shimmer-slide var(--speed) ease-in-out infinite alternate;
+  --animate-spin-around: spin-around calc(var(--speed) * 2) infinite linear;
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(calc(-100% - var(--gap))); }
+  }
+  @keyframes marquee-vertical {
+    from { transform: translateY(0); }
+    to { transform: translateY(calc(-100% - var(--gap))); }
+  }
+  @keyframes shimmer-slide {
+    to { transform: translate(calc(100cqw - 100%), 0); }
+  }
+  @keyframes spin-around {
+    0% { transform: translateZ(0) rotate(0); }
+    15%, 35% { transform: translateZ(0) rotate(90deg); }
+    65%, 85% { transform: translateZ(0) rotate(270deg); }
+    100% { transform: translateZ(0) rotate(360deg); }
+  }
+}
+
+:root {
+  /* Core warm Golan mountain lodge palette */
+  --surface-parchment-50: #faf6ee;
+  --surface-canvas: #f6f0e4;
+  --surface-linen: #efe7d8;
+  --surface-sand: #e4d8c2;
+  --surface-basalt: #1f1a16;
+  --surface-basalt-deep: #16120f;
+  --surface-timber: #2d241e;
+
+  --ink-primary: #221c16;
+  --ink-muted: #5b5044;
+  --ink-on-dark: #f6f0e4;
+  --ink-on-dark-muted: #d0c3ae;
+
+  --accent-pine: #2f4f3a;
+  --accent-pine-dark: #233c2c;
+  --accent-amber: #c9852e;
+  --accent-amber-soft: #e3a74f;
+  --accent-ember: #a64628;
+
+  /* Framed accents ONLY for VR Arena and Laser Tag media bezels */
+  --vr-cyan: #22d3ee;
+  --vr-violet: #8b5cf6;
+
+  --border-lodge: rgba(54, 42, 31, 0.14);
+  --border-lodge-strong: rgba(54, 42, 31, 0.24);
+
+  /* Live WF #4 Agentic Canvas Tokens */
+  --canvas-radius: 18px;
+  --canvas-shadow-depth: 1;
+  --canvas-spacing: 1;
+  --canvas-warmth: 0.55;
+  --canvas-tilt-max: 7deg;
+
+  /* Calibrated Motion Tokens */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+
+  /* Multi-layer physical warm umber shadows (scaled dynamically by Studio) */
+  --shadow-lodge-card:
+    0 calc(2px * var(--canvas-shadow-depth)) calc(6px * var(--canvas-shadow-depth)) rgba(34, 24, 15, 0.06),
+    0 calc(14px * var(--canvas-shadow-depth)) calc(34px * var(--canvas-shadow-depth)) -8px rgba(34, 24, 15, 0.14);
+  --shadow-lodge-lift:
+    0 calc(6px * var(--canvas-shadow-depth)) calc(14px * var(--canvas-shadow-depth)) -2px rgba(34, 24, 15, 0.10),
+    0 calc(26px * var(--canvas-shadow-depth)) calc(56px * var(--canvas-shadow-depth)) -16px rgba(34, 24, 15, 0.26);
+  --shadow-lodge-dark:
+    0 calc(18px * var(--canvas-shadow-depth)) calc(44px * var(--canvas-shadow-depth)) -14px rgba(0, 0, 0, 0.45);
+}
+
+@layer base {
+  html {
+    background-color: var(--surface-canvas);
+    color: var(--ink-primary);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--surface-canvas);
+    color: var(--ink-primary);
+    overflow-x: clip;
+    text-rendering: optimizeLegibility;
+    selection-color: #faf6ee;
+  }
+
+  ::selection {
+    background-color: #2f4f3a;
+    color: #faf6ee;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  /* Custom warm scrollbars */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--surface-linen);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(91, 80, 68, 0.35);
+    border-radius: 9999px;
+    border: 2px solid var(--surface-linen);
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(47, 79, 58, 0.6);
+  }
+}
+
+/* Handwritten brush accent adapted for both English & Hebrew */
+.font-script-locale {
+  font-family: var(--font-script);
+  letter-spacing: 0.01em;
+}
+html[dir="rtl"] .font-script-locale {
+  font-family: var(--font-script-he);
+  letter-spacing: 0.02em;
+  font-weight: 700;
+}
+
+/* Keep GO.Land wordmark LTR even inside RTL paragraphs */
+.brand-mark {
+  direction: ltr;
+  unicode-bidi: isolate;
+  display: inline-block;
+  font-family: var(--font-display);
+}
+
+/* Tabular numerals for prices, hours & live calculator */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Elevation utilities — never combine with harsh 1px dark border */
+.lodge-surface {
+  background-color: var(--surface-linen);
+  border-radius: var(--canvas-radius);
+  box-shadow: var(--shadow-lodge-card);
+  transition:
+    transform 240ms var(--ease-out),
+    box-shadow 260ms var(--ease-out);
+}
+
+.lodge-surface-bright {
+  background-color: var(--surface-parchment-50);
+  border-radius: var(--canvas-radius);
+  box-shadow: var(--shadow-lodge-card);
+}
+
+.lodge-frame {
+  border-radius: calc(var(--canvas-radius) * 1.15);
+  box-shadow: var(--shadow-lodge-lift);
+  overflow: hidden;
+  position: relative;
+}
+
+/* Subtle warm timber grain hint on dark basalt bands */
+.basalt-lodge-band {
+  background-color: var(--surface-basalt);
+  background-image:
+    radial-gradient(ellipse 80% 50% at 15% 0%, rgba(201, 133, 46, 0.14), transparent 55%),
+    radial-gradient(ellipse 65% 45% at 90% 100%, rgba(47, 79, 58, 0.22), transparent 58%);
+  color: var(--ink-on-dark);
+}
+
+/* Organic paper/stone subtle canvas warmth */
+.parchment-canvas {
+  background-color: var(--surface-canvas);
+  background-image:
+    radial-gradient(ellipse 75% 45% at 85% 6%, rgba(201, 133, 46, 0.11), transparent 58%),
+    radial-gradient(ellipse 60% 45% at 8% 36%, rgba(47, 79, 58, 0.08), transparent 60%);
+}
+
+/* Responsive Blueprint AST Peel Mode (WF #4 Signature Visual!) */
+html[data-blueprint="true"] .blueprint-layer {
+  outline: 1.5px dashed rgba(47, 79, 58, 0.55);
+  outline-offset: -3px;
+  position: relative;
+}
+
+html[data-blueprint="true"] .parchment-canvas {
+  background-color: #f4efe6;
+  background-image:
+    linear-gradient(to right, rgba(47, 79, 58, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(47, 79, 58, 0.07) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+html[data-blueprint="true"] .lodge-frame img {
+  filter: saturate(0.28) contrast(0.95);
+  transition: filter 320ms var(--ease-out);
+}
+
+.lodge-frame img {
+  transition: filter 320ms var(--ease-out), transform 520ms var(--ease-out);
+}
+
+/* CSS Scroll-Driven Top Progress Hairline (animation-timeline AFTER animation shorthand!) */
+@keyframes scroll-progress-scale {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+.scroll-progress-bar {
+  transform-origin: left center;
+  animation: scroll-progress-scale linear both;
+  animation-timeline: scroll(root block);
+}
+html[dir="rtl"] .scroll-progress-bar {
+  transform-origin: right center;
+}
+
+/* Fallback subtle CSS reveal class for native progressive feel */
+@keyframes lodge-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Tactile press feedback for all clickable lodge controls */
+.press-detent {
+  transition: transform 140ms var(--ease-out), background-color 180ms ease, color 180ms ease, opacity 180ms ease;
+}
+.press-detent:active {
+  transform: scale(0.97);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .hover-lift:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lodge-lift);
+  }
+  .lodge-frame:hover img {
+    transform: scale(1.03);
+  }
+}
+
+/* Dynamic section vertical padding controlled by WF #4 Studio */
+.section-rhythm {
+  padding-top: calc(clamp(3.5rem, 7vw, 6.5rem) * var(--canvas-spacing));
+  padding-bottom: calc(clamp(3.5rem, 7vw, 6.5rem) * var(--canvas-spacing));
+}
+
+/* Accessible focus ring matching palette */
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--accent-amber);
+  outline-offset: 2px;
+}
+
+/* Full reduced-motion discipline */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .scroll-progress-bar {
+    animation: none;
+    transform: scaleX(1);
+    opacity: 0.45;
+  }
+  .lodge-frame img,
+  .press-detent,
+  .lodge-surface,
+  .hover-lift:hover {
+    transition-duration: 0.01ms !important;
+    transform: none !important;
+  }
+}
